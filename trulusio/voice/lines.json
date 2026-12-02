@@ -1,0 +1,177 @@
+{
+ "total": 56.0,
+ "frames": 1680,
+ "lines": [
+  {
+   "id": "n1a",
+   "char": "NARR",
+   "text": "Trulusio morreu numa terça-feira,",
+   "t0": 0.35,
+   "t1": 2.528,
+   "f0": 10,
+   "f1": 76
+  },
+  {
+   "id": "n1b",
+   "char": "NARR",
+   "text": "cantando no chuveiro.",
+   "t0": 2.978,
+   "t1": 4.569,
+   "f0": 89,
+   "f1": 137
+  },
+  {
+   "id": "n2a",
+   "char": "NARR",
+   "text": "E acordou num mundo com três luas,",
+   "t0": 5.469,
+   "t1": 7.827,
+   "f0": 164,
+   "f1": 235
+  },
+  {
+   "id": "n2b",
+   "char": "NARR",
+   "text": "e grama que zumbia.",
+   "t0": 8.077,
+   "t1": 9.36,
+   "f0": 242,
+   "f1": 281
+  },
+  {
+   "id": "t1",
+   "char": "TRU",
+   "text": "Gente! Cadê meu xampu?",
+   "t0": 9.86,
+   "t1": 12.089,
+   "f0": 296,
+   "f1": 363
+  },
+  {
+   "id": "n3",
+   "char": "NARR",
+   "text": "Aqui, todo ser nasce com uma Benfeitoria: um poder que dobra as regras da realidade.",
+   "t0": 12.439,
+   "t1": 21.03,
+   "f0": 373,
+   "f1": 631
+  },
+  {
+   "id": "b1",
+   "char": "BARTO",
+   "text": "Ô, forasteiro! Qual é a sua Benfeitoria?",
+   "t0": 21.38,
+   "t1": 24.643,
+   "f0": 641,
+   "f1": 739
+  },
+  {
+   "id": "t2",
+   "char": "TRU",
+   "text": "Minha... o quê?",
+   "t0": 24.943,
+   "t1": 25.851,
+   "f0": 748,
+   "f1": 776
+  },
+  {
+   "id": "n4",
+   "char": "NARR",
+   "text": "Toda Benfeitoria é registrada no Grande Cartório, desde o primeiro amanhecer.",
+   "t0": 26.451,
+   "t1": 30.284,
+   "f0": 794,
+   "f1": 909
+  },
+  {
+   "id": "o1",
+   "char": "ODA",
+   "text": "Nome.",
+   "t0": 30.634,
+   "t1": 31.324,
+   "f0": 919,
+   "f1": 940
+  },
+  {
+   "id": "t3",
+   "char": "TRU",
+   "text": "Trulusio. Com U.",
+   "t0": 31.624,
+   "t1": 32.768,
+   "f0": 949,
+   "f1": 983
+  },
+  {
+   "id": "o2",
+   "char": "ODA",
+   "text": "Não consta.",
+   "t0": 33.768,
+   "t1": 34.932,
+   "f0": 1013,
+   "f1": 1048
+  },
+  {
+   "id": "n5",
+   "char": "NARR",
+   "text": "O Medidor nunca tinha falhado. Nem uma vez.",
+   "t0": 35.532,
+   "t1": 38.874,
+   "f0": 1066,
+   "f1": 1166
+  },
+  {
+   "id": "o3",
+   "char": "ODA",
+   "text": "Você não devia existir.",
+   "t0": 39.374,
+   "t1": 41.141,
+   "f0": 1181,
+   "f1": 1234
+  },
+  {
+   "id": "t4",
+   "char": "TRU",
+   "text": "Olha, eu também tô achando isso tudo meio estranho.",
+   "t0": 41.541,
+   "t1": 44.957,
+   "f0": 1246,
+   "f1": 1349
+  },
+  {
+   "id": "n6",
+   "char": "NARR",
+   "text": "E então, a primeira gota caiu.",
+   "t0": 45.557,
+   "t1": 47.585,
+   "f0": 1367,
+   "f1": 1428
+  },
+  {
+   "id": "t5",
+   "char": "TRU",
+   "text": "Fui eu?",
+   "t0": 49.185,
+   "t1": 50.025,
+   "f0": 1476,
+   "f1": 1501
+  },
+  {
+   "id": "v1",
+   "char": "VULTO",
+   "text": "Demorou dessa vez, Trulusio.",
+   "t0": 50.625,
+   "t1": 52.887,
+   "f0": 1519,
+   "f1": 1587
+  },
+  {
+   "id": "t6",
+   "char": "TRU",
+   "text": "Dessa vez?!",
+   "t0": 53.237,
+   "t1": 53.951,
+   "f0": 1597,
+   "f1": 1619
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 // "Trulusio — Ep. 1: Não Consta". Post chain as in the skill's bridge short:
 // InkPass -> lens blur pre + main (thin-lens DOF per shot) -> bloom (emissive only) -> NEUTRAL tone map -> grade, MSAA 4.
-import React, { useMemo } from "react";
+import React, { useLayoutEffect, useMemo } from "react";
 import * as THREE from "three";
 import { AbsoluteFill, getInputProps, useCurrentFrame, useVideoConfig } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
@@ -26,9 +26,11 @@ const fwd = new THREE.Vector3(), fpt = new THREE.Vector3();
 type Toggles = { ink: boolean; lens: boolean; bloom: boolean; grade: boolean; msaa: number };
 const toggles = (): Toggles => ({ ink: true, lens: true, bloom: true, grade: true, msaa: 4, ...((getInputProps() as { post?: Partial<Toggles> }).post ?? {}) });
 
-const Inner: React.FC<{ outH: number }> = ({ outH }) => {
+const Inner: React.FC<{ outH: number; W: number; H: number }> = ({ outH, W, H }) => {
   const f = useCurrentFrame();
-  const { camera, scene } = useThree();
+  const { camera, scene, size, setSize } = useThree();
+  // headless video renders can measure the canvas container wrong; the composer then tiles the frame. Pin the size.
+  useLayoutEffect(() => { if (size.width !== W || size.height !== H) setSize(W, H); }, [size.width, size.height, W, H, setSize]);
   const world = useMemo(() => new World(), []);
   const on = useMemo(toggles, []);
   const fx = useMemo(() => ({
@@ -64,15 +66,15 @@ const Inner: React.FC<{ outH: number }> = ({ outH }) => {
 const dprOverride = () => (getInputProps() as { post?: { dpr?: number } }).post?.dpr;
 export const TrulusioShort: React.FC = () => {
   const f = useCurrentFrame();
-  const { height } = useVideoConfig();
+  const { width, height } = useVideoConfig();
   const ov = overlayAt(f);
-  const outH = height * ((getInputProps() as { scale?: number }).scale ?? 1.3333);
+  const outH = height * ((getInputProps() as { scale?: number }).scale ?? 1);
   return (
     <AbsoluteFill style={{ background: "#000" }}>
-      <ThreeCanvas width={1080} height={1920} {...(dprOverride() ? { dpr: dprOverride() } : {})} shadows
+      <ThreeCanvas width={width} height={height} {...(dprOverride() ? { dpr: dprOverride() } : {})} shadows
         gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0, preserveDrawingBuffer: true }}
         camera={{ fov: 40, near: 0.05, far: 2500 }}>
-        <Inner outH={outH} />
+        <Inner outH={outH} W={width} H={height} />
       </ThreeCanvas>
       {ov && <AbsoluteFill style={{ background: ov.col, opacity: ov.a }} />}
     </AbsoluteFill>

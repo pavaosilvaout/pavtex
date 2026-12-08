@@ -165,4 +165,4 @@ function pixBloco(o){if(!PIX||!PIX.chave)return;var code=pixPayload(PIX),d=docum
  d.innerHTML='<b>Sinal de 50% por Pix</b><br>Para garantir a data, pague o sinal. O valor a gente combina pelo WhatsApp.<br>';
  var b=document.createElement("button");b.type="button";b.className="btn alt";b.style.marginTop="10px";b.textContent="Copiar Pix copia e cola";
  b.onclick=function(){try{navigator.clipboard.writeText(code).then(function(){b.textContent="Copiado!"})}catch(e){b.textContent="Não deu para copiar"}};
- d.appendChild(b);var k=document.createElement("p");k.className="sub";k.style.margin="10px 0 0";k.textContent="Ou use a chave: "+PIX.chave;d.appendChild(k);o.appendChild(d)}
+ d.appendChild(b);var k=document.createElement("p");k.className="sub";k.style.margin="10px 0 0";k.textContent="Cole no app do seu banco, em Pix, Pix copia e cola.";d.appendChild(k);o.appendChild(d)}

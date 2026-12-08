@@ -1,0 +1,3 @@
+(function(){var r=document.documentElement,b=document.getElementById("tema");function dark(){var t=r.getAttribute("data-theme");return t?t==="dark":matchMedia("(prefers-color-scheme:dark)").matches}
+try{var sv=localStorage.getItem("tema");if(sv==="light"||sv==="dark")r.setAttribute("data-theme",sv)}catch(e){}
+if(b)b.onclick=function(){var n=dark()?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("tema",n)}catch(e){}var m=document.querySelector('meta[name=theme-color]');if(m)m.content=n==="dark"?"#0a0a0a":"#ffffff"}})();

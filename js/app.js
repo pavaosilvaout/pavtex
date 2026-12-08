@@ -39,9 +39,8 @@ document.getElementById("f").onsubmit=function(e){e.preventDefault();
   var a=document.createElement("a");a.className="btn";a.href=u;a.target="_blank";a.rel="noopener";a.style.marginTop="12px";a.textContent="Enviar pelo WhatsApp";
   o.appendChild(document.createElement("br"));o.appendChild(a);
   if(AGENDA_URL){try{fetch(AGENDA_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({nome:v.get("nome"),email:v.get("email"),tipo:v.get("tipo"),fotografos:quem(),pacote:pacTxt(),local:v.get("local"),data:v.get("data"),hora:v.get("hora"),convidados:n,site:v.get("site")})})}catch(x){}
-    o.insertAdjacentHTML("afterbegin","<b>Pedido enviado!</b> Quando a gente confirmar, você recebe um e-mail e o dia fica reservado.<br><br>")}
-  try{window.open(u,"_blank","noopener")}catch(x){}};
-var AGENDA_URL="https://script.google.com/macros/s/AKfycbzQ1Lrn8SwmATqvdTRDXSMXqjYY717zWRcVopx8TwfRiLS_s8VXa70CsIuqxDLSdZa9/exec"; // cole aqui o link /exec do Google Apps Script (veja o guia)
+    o.insertAdjacentHTML("afterbegin","<b>Pedido enviado!</b> A data fica reservada para você por 48 horas. Para garantir, o sinal de 50% é combinado pelo WhatsApp. Quando confirmar, você recebe um e-mail.<br><br>")}
+  try{pixBloco(o)}catch(x){}try{o.scrollIntoView({behavior:"smooth",block:"center"})}catch(x){}try{ping("pedido")}catch(x){}try{window.open(u,"_blank","noopener")}catch(x){}};
 var bloqueados=["2027-01-30"]; // dias reservados, formato AAAA-MM-DD (somados aos da agenda)
 var dtIn=document.querySelector("[name=data]");dtIn.min=new Date().toISOString().slice(0,10);
 dtIn.onchange=function(){var b=bloqueados.indexOf(dtIn.value)>-1;dtIn.setCustomValidity(b?"Esse dia já está reservado. Escolha outra data.":"");if(b)dtIn.reportValidity()};
@@ -93,7 +92,7 @@ function render(n){var pf=PERFIL[n],pg=document.getElementById("pg"),av=document
   document.getElementById("pgsh").onclick=function(){var u=location.href,b=this;if(navigator.share){navigator.share({title:n+" · Pavtex",url:u}).catch(function(){})}else{try{navigator.clipboard.writeText(u);b.textContent="Link copiado"}catch(x){prompt("Copie o link:",u)}}};
   if(matchMedia("(prefers-color-scheme: dark)").matches)pg.style.removeProperty("--pea");else pg.style.setProperty("--pea",pf.cor)}
 function route(){var k=location.hash.slice(1),pg=document.getElementById("pg"),show=SL[k],ag=document.getElementById("agendar"),pa=k==="agendar";var te=k&&document.getElementById(k);if(te&&te.getAttribute("data-tab"))setTab(te.getAttribute("data-tab"));
-  home.forEach(function(e){e.style.display=pa?(e===ag?"":"none"):(show||e===ag?"none":"")});pg.style.display=show?"block":"none";document.body.classList.toggle("tx",show==="Texugo");document.body.classList.toggle("pv",show==="Pavão");
+  home.forEach(function(e){e.style.display=pa?(e===ag?"":"none"):(show||e===ag?"none":"")});pg.style.display=show?"block":"none";document.body.classList.toggle("tx",show==="Texugo");document.body.classList.toggle("pa",pa);document.body.classList.toggle("pv",show==="Pavão");
   if(show){render(show);window.scrollTo(0,0)}else if(pa){window.scrollTo(0,0)}else if(k){var el=document.getElementById(k);if(el)el.scrollIntoView()}}
 window.onhashchange=function(){route()};
 document.querySelectorAll(".person").forEach(function(c){var i=PERFIL[c.dataset.who].insta,s=document.createElement("p");s.className="ig";s.textContent=i;c.insertBefore(s,c.querySelector(".ver"))});
@@ -143,7 +142,7 @@ document.getElementById("cf").onsubmit=function(ev){ev.preventDefault();var c=do
  m.textContent="Procurando...";
  fetch(AGENDA_URL+"?codigo="+encodeURIComponent(c)).then(function(r){return r.json()}).then(function(j){
   if(j&&j.ok&&/^https:\/\//.test(j.link)){m.textContent="";document.getElementById("cnome").textContent="Oi, "+j.nome+"!";document.getElementById("clink").href=j.link;ok.style.display=""}
-  else m.textContent=j&&j.espera?"Muitas tentativas. Espere uns minutos ou chame a gente no WhatsApp.":"Não achei esse código. Confira se digitou igual ao que a gente mandou, ou chame a gente no WhatsApp."
+  else m.textContent=j&&j.espera?"Muitas tentativas. Espere uns minutos ou chame a gente no WhatsApp.":j&&j.expirado?"Esse código expirou. Chama a gente no WhatsApp que a gente manda de novo.":"Não achei esse código. Confira se digitou igual ao que a gente mandou, ou chame a gente no WhatsApp."
  }).catch(function(){m.textContent="Não deu para conectar agora. Tente de novo em instantes ou chame a gente no WhatsApp."})};
 
 setTab("inicio");
@@ -156,3 +155,14 @@ route();
  mn.onclick=function(){var o=nl.classList.toggle("on");mn.setAttribute("aria-expanded",o)};
  nl.onclick=function(e){if(e.target.closest("a"))fecha()};
  document.addEventListener("keydown",function(e){if(e.key==="Escape")fecha()})})();
+
+// ---- Pix "copia e cola" (Pix estático, sem valor: a pessoa digita 50% do combinado)
+function pixTlv(id,v){v=String(v);return id+("0"+v.length).slice(-2)+v}
+function pixCrc(s){var c=0xFFFF;for(var i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(var j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021):(c<<1);c&=0xFFFF}return("000"+c.toString(16).toUpperCase()).slice(-4)}
+function pixLimpa(s,n){return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9 ]/g,"").toUpperCase().slice(0,n)}
+function pixPayload(p){var b=pixTlv("00","01")+pixTlv("26",pixTlv("00","br.gov.bcb.pix")+pixTlv("01",p.chave))+pixTlv("52","0000")+pixTlv("53","986")+pixTlv("58","BR")+pixTlv("59",pixLimpa(p.nome,25)||"PAVTEX")+pixTlv("60",pixLimpa(p.cidade,15)||"JOINVILLE")+pixTlv("62",pixTlv("05","***"))+"6304";return b+pixCrc(b)}
+function pixBloco(o){if(!PIX||!PIX.chave)return;var code=pixPayload(PIX),d=document.createElement("div");d.style.marginTop="18px";
+ d.innerHTML='<b>Sinal de 50% por Pix</b><br>Para garantir a data, pague o sinal. O valor a gente combina pelo WhatsApp.<br>';
+ var b=document.createElement("button");b.type="button";b.className="btn alt";b.style.marginTop="10px";b.textContent="Copiar Pix copia e cola";
+ b.onclick=function(){try{navigator.clipboard.writeText(code).then(function(){b.textContent="Copiado!"})}catch(e){b.textContent="Não deu para copiar"}};
+ d.appendChild(b);var k=document.createElement("p");k.className="sub";k.style.margin="10px 0 0";k.textContent="Ou use a chave: "+PIX.chave;d.appendChild(k);o.appendChild(d)}

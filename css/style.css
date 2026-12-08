@@ -378,3 +378,5 @@ a:hover{color:var(--ac)}.nl a:hover,nav a:hover{color:var(--ac);opacity:1}
 .fimsel span{font:italic 400 20px var(--serif);color:var(--mut)}
 .alb .mk{position:relative}.alb .mk::after{right:14px;bottom:14px;width:40px;height:32px}
 .svc{border:0!important}
+.legal ul{padding-left:20px}.legal li{margin:6px 0}.legal p,.legal li{max-width:62ch}.legal h2{font-size:26px!important;margin:26px 0 10px!important}.legal h2::after{display:none}
+body.pa .wa-ico{display:none!important}

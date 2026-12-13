@@ -64,9 +64,9 @@ var PERFIL={"Pavão":{insta:"@oguricriativo",bio:"Fotografar é rezar com os olh
 var ARTES=[{"c": "Design gráfico", "r": 0.8, "g": "#10292a", "src": "a/34.jpg"}, {"c": "Design gráfico", "r": 0.794, "g": "#10292a", "src": "a/35.jpg"}, {"c": "Design gráfico", "r": 0.562, "g": "#10292a", "src": "a/36.jpg"}, {"c": "Design gráfico", "r": 0.562, "g": "#10292a", "src": "a/37.jpg"}, {"c": "Design gráfico", "r": 0.778, "g": "#10292a", "src": "a/38.jpg"}, {"c": "Retrato", "r": 0.667, "g": "#3a2a14", "p": "Texugo", "src": "a/40.jpg"}, {"c": "Retrato", "r": 0.714, "g": "#3a2a14", "p": "Texugo", "src": "a/41.jpg"}, {"c": "Retrato", "r": 0.714, "g": "#3a2a14", "src": "a/43.jpg"}, {"c": "Retrato", "r": 0.714, "g": "#3a2a14", "src": "a/44.jpg"}, {"c": "Retrato", "r": 0.667, "g": "#3a2a14", "src": "a/45.jpg"}, {"c": "Retrato", "r": 0.667, "g": "#10321c", "src": "a/46.jpg"}];
 var SEL=[];
 function resumo(){[].forEach.call(document.querySelectorAll("#opts .chip"),function(c){c.setAttribute("aria-pressed",SEL.indexOf(c.dataset.n)>-1)});
-  var n=SEL.length,l=quem();document.getElementById("resumo").textContent=n===0?"Sem preferência: a gente escolhe os fotógrafos pra você.":n===1?"Você escolheu: "+l+".":n===2?"Você escolheu "+l+": dois fotógrafos captam momentos diferentes ao mesmo tempo.":"Você escolheu os três: "+l+". Mais fotos, mais ângulos e todo mundo registrado."}
-function quem(){return SEL.length?SEL.join(", ").replace(/, ([^,]*)$/," e $1"):"fotógrafo a definir"}
-function pacTxt(){return["a definir","1 fotógrafo","Os 2 fotógrafos"][SEL.length]}
+  var n=SEL.length,l=quem();document.getElementById("resumo").textContent=n===0?"Sem preferência: a gente escolhe quem vai pra você.":n===1?"Você escolheu: "+l+".":n===2?"Você escolheu "+l+": um fotografa e o outro filma, ou os dois captam ângulos diferentes.":"Você escolheu os três: "+l+". Mais fotos, mais ângulos e todo mundo registrado."}
+function quem(){return SEL.length?SEL.join(", ").replace(/, ([^,]*)$/," e $1"):"a definir"}
+function pacTxt(){return["a definir","1 profissional","Os 2 (Pavão e Texugo)"][SEL.length]}
 function pick(a){SEL=a.slice();resumo()}
 document.getElementById("opts").onclick=function(e){var c=e.target.closest(".chip");if(!c)return;var i=SEL.indexOf(c.dataset.n);if(i<0)SEL.push(c.dataset.n);else SEL.splice(i,1);resumo()};
 document.getElementById("todos3").onclick=function(){pick(["Pavão","Texugo"])};
@@ -116,16 +116,19 @@ v.addEventListener("click",function(){v.paused?go():v.pause()})})();
  tp.onclick=function(){window.scrollTo({top:0,behavior:"smooth"})};
  var q=1,st=document.getElementById("stipo"),sd=document.getElementById("sdur"),last="";
  var TAB={"Ensaio":{1:300,2:350},"Casamento":{1:{2:300,4:800,8:1300},2:{2:400,4:600,8:1200}},"XV":{2:{2:400,4:600,8:1200}}};
- function opts(t){var o=t==="Evento"?[[2,"2 horas"],[4,"4 horas"],[6,"6 horas"],[8,"8 horas"]]:[[2,"2 horas"],[4,"4 horas"],[8,"8 horas ou mais"]];sd.innerHTML="";o.forEach(function(x){var e=document.createElement("option");e.value=x[0];e.textContent=x[1];sd.appendChild(e)})}
- function sim(){var t=st.value,v=document.getElementById("sval"),n=document.getElementById("snota"),dur=t!=="Ensaio",val=null,txt;
+ var BRL=function(n){return "R$ "+n.toLocaleString("pt-BR")};
+ function opts(t){var o=t==="Vídeo"?[[1,"1 hora"],[2,"2 horas"],[3,"3 horas"],[4,"4 horas"],[6,"6 horas"],[8,"8 horas"]]:t==="Evento"?[[2,"2 horas"],[4,"4 horas"],[6,"6 horas"],[8,"8 horas"]]:[[2,"2 horas"],[4,"4 horas"],[8,"8 horas ou mais"]];sd.innerHTML="";o.forEach(function(x){var e=document.createElement("option");e.value=x[0];e.textContent=x[1];sd.appendChild(e)})}
+ function sim(){var t=st.value,v=document.getElementById("sval"),n=document.getElementById("snota"),dur=t!=="Ensaio"&&t!=="Arte",val=null,txt;
   if(t!==last){opts(t);last=t}
-  document.getElementById("sdw").style.display=dur?"":"none";
+  document.getElementById("sdw").style.display=dur?"":"none";document.getElementById("sqtd").style.display=(t==="Vídeo"||t==="Arte")?"none":"";
+  if(t==="Vídeo"){v.textContent=BRL(200*(+sd.value)+150);n.textContent="Gravação de R$ 200 por hora mais R$ 150 de edição do vídeo. Transporte à parte, de acordo com o local.";txt="Oi! Vi o site e quero um orçamento de vídeo ("+sd.options[sd.selectedIndex].text+" de gravação).";document.getElementById("szap").href="https://wa.me/5547989190499?text="+encodeURIComponent(txt);return}
+  if(t==="Arte"){v.textContent="R$ 45 por arte";n.textContent="Cartaz, card, post ou capa. Quanto mais artes, mais fácil de combinar um pacote.";document.getElementById("szap").href="https://wa.me/5547989190499?text="+encodeURIComponent("Oi! Vi o site e quero pedir artes (R$ 45 cada).");return}
   if(t==="Ensaio")val="R$ "+TAB.Ensaio[q];
   else if(t==="Evento"&&q===2)val="R$ "+(300*(+sd.value/2)).toLocaleString("pt-BR");
   else if(TAB[t]&&TAB[t][q]&&t!=="Ensaio")val="R$ "+TAB[t][q][sd.value].toLocaleString("pt-BR");
   if(val){v.textContent=val;n.textContent=(t==="Casamento"?"Até "+(q===1?"8 horas ou mais":"10 horas")+". Hora extra: R$ 350. ":t==="XV"?"Até 12 horas. Hora extra: R$ 350. ":"")+"Transporte à parte, de acordo com o local."}
-  else{v.textContent="Valor pelo WhatsApp";n.textContent=dur?"Esses valores são com os 2 fotógrafos. Com 1 fotógrafo, a gente combina direto.":"Esse valor a gente combina direto."}
-  txt="Oi! Vi o site e quero um orçamento. Tipo: "+t+(dur?" ("+sd.options[sd.selectedIndex].text+")":"")+". Fotógrafos: "+(q===1?"1":"os 2")+".";
+  else{v.textContent="Valor pelo WhatsApp";n.textContent=dur?"Esses valores são com os 2 profissionais. Com 1, a gente combina direto.":"Esse valor a gente combina direto."}
+  txt="Oi! Vi o site e quero um orçamento. Tipo: "+t+(dur?" ("+sd.options[sd.selectedIndex].text+")":"")+". Profissionais: "+(q===1?"1":"os 2")+".";
   document.getElementById("szap").href="https://wa.me/5547989190499?text="+encodeURIComponent(txt)}
  sd.onchange=sim;
  st.onchange=sim;document.querySelectorAll("#sqtd .chip").forEach(function(c){c.onclick=function(){q=+c.dataset.q;document.querySelectorAll("#sqtd .chip").forEach(function(k){k.setAttribute("aria-pressed",k===c)});sim()}});sim();

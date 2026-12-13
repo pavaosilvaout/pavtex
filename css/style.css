@@ -382,3 +382,12 @@ a:hover{color:var(--ac)}.nl a:hover,nav a:hover{color:var(--ac);opacity:1}
 body.pa .wa-ico{display:none!important}
 @media(max-width:759px){.hero .logo{position:absolute!important;top:22px;left:20px;z-index:2;width:min(56%,210px)!important;margin:0}}
 @media(max-width:759px){.hero-t{position:static!important}.hero-t>*:not(.logo){position:relative;z-index:1}.hero-t{padding-top:0!important}}
+
+/* v4: foto e filme */
+.faixa{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 0;padding:16px 12px;border-bottom:1px solid var(--line);font:500 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mut,inherit)}
+.faixa span+span::before{content:"·";margin:0 8px;opacity:.6}
+.svc em{font:500 10px var(--sans);font-style:normal;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.svgrid{gap:10px}
+@media(min-width:760px){.svgrid{grid-template-columns:repeat(4,1fr);gap:14px}}
+.svc b{font-size:22px;line-height:1.1}
+.vid-p{margin:0 0 20px}.vid-p video{width:100%;max-height:70vh;background:#000;display:block}

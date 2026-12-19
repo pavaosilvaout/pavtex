@@ -81,6 +81,17 @@
 (function(){var cs=document.querySelectorAll("#quem button"),ph=[].slice.call(document.querySelectorAll(".ph"));
 cs.forEach(function(c){c.onclick=function(){cs.forEach(function(k){k.setAttribute("aria-pressed",k===c)});ph.forEach(function(b){b.hidden=c.dataset.p==="todos"?!b.dataset.d:b.dataset.p!==c.dataset.p})}})})();
 </script>
+<script>
+(function(){var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,top=document.querySelector(".top"),hi=document.querySelector(".hero img");
+function onS(){var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;top.classList.toggle("sc",y>8);top.style.setProperty("--p",(h>0?y/h*100:0)+"%");if(hi&&!reduce&&y<900&&innerWidth<900)hi.style.translate="0 "+Math.min(y*.18,hi.parentNode.offsetHeight*.15)+"px"}
+var t=0;addEventListener("scroll",function(){if(!t){t=requestAnimationFrame(function(){t=0;onS()})}},{passive:true});onS();
+var els=[].slice.call(document.querySelectorAll(".ph,.val h2,.val .sub,.val li,.val .cta,.val .mini,footer p,footer .marca,.chips"));
+if(reduce||!("IntersectionObserver" in window))return;
+els.forEach(function(e){e.classList.add("rv")});
+var io=new IntersectionObserver(function(es){var k=0;es.forEach(function(e){if(e.isIntersecting){e.target.style.setProperty("--d",(k++%5)*80+"ms");e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.08,rootMargin:"0px 0px -4% 0px"});
+els.forEach(function(e){io.observe(e)});
+document.querySelectorAll("#quem button").forEach(function(c){c.addEventListener("click",function(){document.querySelectorAll(".ph").forEach(function(b){b.classList.remove("in");io.observe(b)})})})})();
+</script>
 <script src="js/config.js"></script>
 <script src="js/visitas.js"></script>
 <script>

@@ -87,7 +87,7 @@ for k,d in P.items():
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
-<header class="top"><a class="marca" href="index.html" aria-label="Pavtex, início"></a><a class="cta" href="{msg}" target="_blank" rel="noopener">Pedir orçamento</a></header>
+<header class="top"><a class="marca" href="index.html" aria-label="Pavtex, início"></a><span class="dr"><button id="tema" type="button" aria-label="Mudar entre fundo claro e escuro" title="Claro / escuro"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><a class="cta" href="{msg}" target="_blank" rel="noopener">Pedir orçamento</a></span></header>
 <div class="svp">
 <header class="svh"><div><span class="de">{delab}{deb}</span></div><h1>{esc(d['t'])}</h1><p class="lead">{esc(d['lead'])}</p>
 <div><a class="btn" href="{msg}" target="_blank" rel="noopener">Pedir orçamento</a><a class="btn alt" href="reservar.html#agendar">Reservar uma data</a></div></header>
@@ -100,6 +100,7 @@ for k,d in P.items():
 <footer><div class="wrap" style="line-height:1.9">Pavtex Fotografia e Filmes · Pavão e Texugo<br>Joinville e região<br><a class="igf" href="https://instagram.com/pavtex.foto" target="_blank" rel="noopener">@pavtex.foto</a><br><a class="igf" href="privacidade.html">Política de privacidade</a></div></footer>
 <script src="js/config.js"></script>
 <script src="js/visitas.js"></script>
+<script src="js/tema.js"></script>
 </body>
 </html>'''
     open(k+'.html','w').write(page)
@@ -121,7 +122,7 @@ priv='''<!DOCTYPE html>
 <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
-<header class="top"><a class="marca" href="index.html" aria-label="Pavtex, início"></a><a class="cta" href="https://wa.me/5547989190499" target="_blank" rel="noopener">Falar no WhatsApp</a></header>
+<header class="top"><a class="marca" href="index.html" aria-label="Pavtex, início"></a><span class="dr"><button id="tema" type="button" aria-label="Mudar entre fundo claro e escuro" title="Claro / escuro"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><a class="cta" href="https://wa.me/5547989190499" target="_blank" rel="noopener">WhatsApp</a></span></header>
 <div class="svp">
 <header class="svh"><h1>Privacidade</h1><p class="lead">Aqui está, de forma simples, o que a gente faz com os seus dados.</p></header>
 <section class="legal">
@@ -138,6 +139,7 @@ priv='''<!DOCTYPE html>
 <footer><div class="wrap" style="line-height:1.9">Pavtex Fotografia e Filmes · Joinville e região<br><a class="igf" href="https://instagram.com/pavtex.foto" target="_blank" rel="noopener">@pavtex.foto</a></div></footer>
 <script src="js/config.js"></script>
 <script src="js/visitas.js"></script>
+<script src="js/tema.js"></script>
 </body>
 </html>'''
 open('privacidade.html','w').write(priv)

@@ -78,31 +78,28 @@ for k,d in P.items():
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(d['h'])} | Pavtex</title>
 <meta name="description" content="{esc(desc)}">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(d['h'])} | Pavtex"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="https://pavtex.com.br/preview.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/home.css">
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
+<header class="top"><a class="marca" href="index.html" aria-label="Pavtex, início"></a><a class="cta" href="{msg}" target="_blank" rel="noopener">Pedir orçamento</a></header>
 <div class="svp">
-<nav aria-label="Principal"><a class="marca" href="index.html" aria-label="Início"></a><button id="tema" type="button" aria-label="Mudar entre fundo claro e escuro" title="Claro / escuro"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><a class="back" href="index.html#servicos">&larr; Todos os serviços</a></nav>
 <header class="svh"><div><span class="de">{delab}{deb}</span></div><h1>{esc(d['t'])}</h1><p class="lead">{esc(d['lead'])}</p>
-<div><a class="btn" href="{msg}" target="_blank" rel="noopener">Pedir orçamento</a><a class="btn alt" href="index.html#agendar">Reservar uma data</a></div></header>
+<div><a class="btn" href="{msg}" target="_blank" rel="noopener">Pedir orçamento</a><a class="btn alt" href="reservar.html#agendar">Reservar uma data</a></div></header>
 <section><h2>{esc(d['gt'])}</h2>{note}{vid}{album}</section>
 <section><h2>Valores</h2><p class="sub">Edição incluída. Transporte à parte, de acordo com o local. Hora extra: R$ 350.</p>{tabs}<p class="nota">Pagamento por Pix, cartão em até 12x ou débito. Sinal de 50% para garantir a data. Quer vídeo também? Gravação R$ 200 por hora e edição R$ 150.</p></section>
 <section><h2>Dúvidas</h2><div id="faq">{faq}</div></section>
 <section><h2>Vamos conversar?</h2><p class="sub">Conta a data e a cidade e a gente responde com o valor certinho.</p><a class="btn" href="{msg}" target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
 <div class="other"><span class="sub" style="margin:0;align-self:center">Outros serviços:</span>{others}</div></section>
-<div class="fimsel"><i></i><span>Hoje a protagonista é você.</span></div>
 </div>
-<footer><div class="wrap">Pavtex Fotografia e Filmes · Pavão e Texugo<br>Joinville e região<br><a class="igf" href="https://instagram.com/pavtex.foto" target="_blank" rel="noopener">@pavtex.foto</a><br><a class="igf" href="privacidade.html">Política de privacidade</a></div></footer>
-<a class="wa wa-ico" href="{msg}" target="_blank" rel="noopener" aria-label="Pedir orçamento pelo WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15s-.77.97-.94 1.16c-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37s-1.04 1.02-1.04 2.48 1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.7.3 1.26.49 1.7.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span>Pedir orçamento</span></a>
+<footer><div class="wrap" style="line-height:1.9">Pavtex Fotografia e Filmes · Pavão e Texugo<br>Joinville e região<br><a class="igf" href="https://instagram.com/pavtex.foto" target="_blank" rel="noopener">@pavtex.foto</a><br><a class="igf" href="privacidade.html">Política de privacidade</a></div></footer>
 <script src="js/config.js"></script>
 <script src="js/visitas.js"></script>
-<script src="js/tema.js"></script>
 </body>
 </html>'''
     open(k+'.html','w').write(page)
@@ -117,15 +114,15 @@ priv='''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Política de privacidade | Pavtex</title>
 <meta name="description" content="Como a Pavtex Fotografia e Filmes usa os seus dados.">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://pavtex.com.br/privacidade.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/home.css">
 </head>
 <body>
+<header class="top"><a class="marca" href="index.html" aria-label="Pavtex, início"></a><a class="cta" href="https://wa.me/5547989190499" target="_blank" rel="noopener">Falar no WhatsApp</a></header>
 <div class="svp">
-<nav aria-label="Principal"><a class="marca" href="index.html" aria-label="Início"></a><button id="tema" type="button" aria-label="Mudar entre fundo claro e escuro" title="Claro / escuro"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><a class="back" href="index.html">&larr; Voltar ao site</a></nav>
 <header class="svh"><h1>Privacidade</h1><p class="lead">Aqui está, de forma simples, o que a gente faz com os seus dados.</p></header>
 <section class="legal">
 <h2>Quem somos</h2><p>Pavtex Fotografia e Filmes, de Joinville (SC). Contato pelo WhatsApp (47) 98919-0499 ou pelo Instagram @pavtex.foto.</p>
@@ -138,10 +135,9 @@ priv='''<!DOCTYPE html>
 <p class="nota">Última atualização: dezembro de 2026.</p>
 </section>
 </div>
-<footer><div class="wrap">Pavtex Fotografia e Filmes · Joinville e região<br><a class="igf" href="https://instagram.com/pavtex.foto" target="_blank" rel="noopener">@pavtex.foto</a></div></footer>
+<footer><div class="wrap" style="line-height:1.9">Pavtex Fotografia e Filmes · Joinville e região<br><a class="igf" href="https://instagram.com/pavtex.foto" target="_blank" rel="noopener">@pavtex.foto</a></div></footer>
 <script src="js/config.js"></script>
 <script src="js/visitas.js"></script>
-<script src="js/tema.js"></script>
 </body>
 </html>'''
 open('privacidade.html','w').write(priv)
